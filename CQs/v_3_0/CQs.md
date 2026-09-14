@@ -6,38 +6,38 @@ The CQs are also mapped to the **5W + 1H** provenance facets (see the coverage t
 ## Competency Questions
 
 ### PRIMA-Core
-1. Which project(s) is the researcher member of?
+1. Which project(s) is the researcher a member of?
 2. Which study(ies) has the researcher performed?
-3. Which data acquisition(s) or data analysis has the researcher performed?
+3. Which data acquisition(s) or data analysis(es) has the researcher performed?
 4. Which research data is attributed to (e.g., created by) the researcher?
-5. Which data acquisition/analysis was performed in a study and which data were used?
-6. Which studies were done by a project, and which data acquisitions and data analyses were done in those studies?
+5. Which data acquisition(s) / data analysis(es) were performed in a study, and which data was used?
+6. Which study(ies) were done by a project, and which data acquisition(s) and data analysis(es) were done in those studies?
 
 ### PRIMA-Data analysis lifecycle
 7. Which result(s) (analyzed data) were obtained from a data analysis?
 8. Which data processing(s) and data analysis(es) belong to a study?
-9. Which data were used and produced in a data analysis / data processing?
+9. Which data was used and produced in a data analysis / data processing?
 10. Which research software was used in a data analysis / data processing?
 11. Which researcher(s) performed a data analysis / data processing?
 
 ### PRIMA-Dataset
 12. Which project/researcher is the research data attributed to?
-13. Which research data are contained in the dataset?
+13. Which research data is contained in a dataset?
 14. Where is the research data / dataset / publication data stored?
 15. Which metadata describes the research data?
 16. Which persistent identifier is assigned to a dataset / publication data?
 
 ### PRIMA-Experiment
-17. Which processing-and-treatment(s) / measurement(s) were performed in the study?
+17. Which processing-and-treatment(s) / measurement(s) were performed in a study?
 18. Which equipment / instrument(s) were used in a processing-and-treatment / measurement?
-19. Which technique(s) was used in a measurement?
+19. Which technique(s) were used in a measurement?
 20. **(Where/When)** Where and when was a processing-and-treatment / measurement performed?
 21. **(Who)** Which researcher(s) performed a processing-and-treatment / measurement?
-22. Which sample(s) was used in a measurement?
+22. Which sample(s) were used in a measurement?
 23. Which raw data was produced in a measurement?
-24. **(How)** Which protocol / technique did a measurement execute?
-25. What is the process sequence of a processing-and-treatment (which process precedes which)?
-26. Which material(s) is the sample made of?
+24. **(How)** Which protocol was followed in a processing-and-treatment / measurement?
+25. What is the process sequence of a processing-and-treatment / measurement (which process precedes which)?
+26. Which material(s) is a sample made of?
 
 ### PRIMA-Computational
 27. Which calculation(s) / simulation(s) were performed, and on which model?
@@ -326,25 +326,26 @@ SELECT ?measurement ?raw WHERE {
 }
 ```
 
-**CQ24 — protocol / technique a measurement executes** (Protocol is new in v3)
+**CQ24 — protocol followed in a processing-and-treatment / measurement** (Protocol is new in v3; technique is covered by CQ19)
 ```sparql
 PREFIX core:    <https://purls.helmholtz-metadaten.de/prima/core#>
 PREFIX exp:     <https://purls.helmholtz-metadaten.de/prima/experiment#>
 
-SELECT ?measurement ?protocol ?technique WHERE {
-  ?measurement a exp:Measurement .
-  OPTIONAL { ?measurement core:executesProtocol ?protocol . ?protocol a core:Protocol . }
-  OPTIONAL { ?measurement core:hasTechnique ?technique . ?technique a core:Technique . }
+SELECT ?process ?protocol WHERE {
+  VALUES ?type { exp:Measurement exp:ProcessingAndTreatment }
+  ?process a ?type ; core:executesProtocol ?protocol .
+  ?protocol a core:Protocol .
 }
 ```
 
-**CQ25 — process sequence of a processing-and-treatment** (was `pmd:nextProcess`; now BFO ordering)
+**CQ25 — process sequence of a processing-and-treatment / measurement** (was `pmd:nextProcess`; now BFO ordering)
 ```sparql
 PREFIX exp:     <https://purls.helmholtz-metadaten.de/prima/experiment#>
 PREFIX bfo:     <http://purl.obolibrary.org/obo/BFO_>
 
 SELECT ?earlier ?later WHERE {
-  ?later a exp:ProcessingAndTreatment ; bfo:0000062 ?earlier .   # 'preceded by'
+  VALUES ?type { exp:Measurement exp:ProcessingAndTreatment }
+  ?later a ?type ; bfo:0000062 ?earlier .   # 'preceded by'
 }
 ```
 
