@@ -138,6 +138,17 @@ def update_webvowl_index(
             content = content[:first_li_pos] + new_entry + content[line_end:]
             replaced = True
 
+        # Keep the native workflow classes visible in the imported core graph.
+        initializer = "window.onload = webvowl.app().initialize;"
+        if ontology_id == "prima-workflow" and initializer in content:
+            content = content.replace(initializer, """window.onload = function () {
+        if (!location.hash || location.hash === "#prima-workflow") {
+            history.replaceState(null, "", "#opts=doc=0;#prima-workflow");
+        }
+        webvowl.app().initialize();
+    };""", 1)
+            replaced = True
+
         # Remove any additional duplicate occurrences of the same entry (from older script runs),
         # even if indentation differs.
         lines = content.splitlines(keepends=False)
@@ -231,7 +242,7 @@ def main():
     )
     parser.add_argument(
         "--module",
-        choices=["core", "experiment", "dataset", "data-analysis-lifecycle", "computational", "complete"],
+        choices=["core", "experiment", "dataset", "data-analysis-lifecycle", "computational", "complete", "workflow"],
         help="PRIMA module name (auto-detects webvowl directory in ver_3_0)"
     )
     parser.add_argument(
