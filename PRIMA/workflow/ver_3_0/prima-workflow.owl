@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:obo="http://purl.obolibrary.org/obo/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:vann="http://purl.org/vocab/vann/"
+>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="en">PRIMA Ontology - Workflow Module</dcterms:title>
+    <dcterms:creator>Ahmad Zainul Ihsan</dcterms:creator>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-02</dcterms:created>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/3.0/"/>
+    <dcterms:description xml:lang="en">Development draft of the PRIMA workflow module. Schedules and instructions are information specifications; their actual performances are processes. The module adds three scheduling classes, a schedule-entry property and two correspondence properties to PRIMA core. Selected IAO specification axioms are included locally with source attribution. The namespace and version IRI are proposed and have not been published.</dcterms:description>
+    <vann:preferredNamespacePrefix>prima-workflow</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>https://purls.helmholtz-metadaten.de/prima/workflow#</vann:preferredNamespaceUri>
+    <owl:versionIRI rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow?version=3.0"/>
+    <owl:versionInfo xml:lang="en">3.0 development draft</owl:versionInfo>
+    <owl:imports rdf:resource="https://purls.helmholtz-metadaten.de/prima/core"/>
+    <rdfs:seeAlso rdf:resource="https://github.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000002">
+    <owl:disjointWith rdf:resource="http://purl.obolibrary.org/obo/BFO_0000003"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">continuant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N30415bf9c8a644b2a6d5713027216d4e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Axiom"/>
+    <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000020"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2002/07/owl#disjointWith"/>
+    <owl:annotatedTarget rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000031">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">generically dependent continuant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/IAO_0000005">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">objective specification</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">A directive information entity that describes an intended process endpoint. When part of a plan specification the concretization is realized in a planned process in which the bearer tries to effect the world so that the process endpoint is achieved.</obo:IAO_0000115>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+    <obo:IAO_0000412 rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow#executesActionSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">executes action specification</rdfs:label>
+    <skos:definition xml:lang="en">Relates an actual planned process to an action specification that it attempts to carry out.</skos:definition>
+    <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/COB_0000082"/>
+    <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/IAO_0000007"/>
+    <rdfs:isDefinedBy rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow"/>
+    <rdfs:comment xml:lang="en">The process has started and may be ongoing, completed or interrupted. This relation asserts correspondence with the instruction, without implying completion, success or achievement of an objective. Separate retries may refer to the same instruction. It is not a subproperty of PRIMA executesProtocol, which has a completed-process domain and Protocol range. Domain and range do not require exactly one performance or exactly one instruction.</rdfs:comment>
+    <skos:example xml:lang="en">A pH measurement performed on 16 October can refer to the day-2 instruction scheduled for 15 October. A second attempt has a separate process identity.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N866d5bb5c7404828ab89ed665f209214">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Axiom"/>
+    <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/IAO_0000007"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedTarget rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+    <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb458b9866ffb40f2b97758521ee839ee">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Axiom"/>
+    <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/IAO_0000104"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedTarget rdf:nodeID="N2a78080922094dbb9109f5f48deb649d"/>
+    <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/IAO_0000007">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">action specification</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">A directive information entity that describes an action the bearer will take.</obo:IAO_0000115>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+    <obo:IAO_0000412 rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/IAO_0000115">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N97e2a804bdda497da63ab5de7fc43ce7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Axiom"/>
+    <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/IAO_0000104"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedTarget rdf:nodeID="N7bbdb2c764404f66bfb153f7e59a207a"/>
+    <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow#ScheduleEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Schedule entry</rdfs:label>
+    <skos:definition xml:lang="en">A directive information entity that groups action specifications with their intended timing within a schedule.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+    <rdfs:isDefinedBy rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow"/>
+    <rdfs:comment xml:lang="en">An entry may group several instructions. Schedule membership is stated with has schedule entry; dates and ordering are supplied by the consuming domain model. This module introduces no timestamp property or cardinality restriction.</rdfs:comment>
+    <skos:example xml:lang="en">The day-2 entry grouping instructions to measure pH and exchange medium for selected wells.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow#Schedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Schedule</rdfs:label>
+    <skos:definition xml:lang="en">A directive information entity that prescribes the intended timing and ordering of work.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+    <rdfs:isDefinedBy rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow"/>
+    <rdfs:comment xml:lang="en">A schedule supplies intended timing and may contribute to a complete protocol. It is information about intended work; its dates do not establish actual execution times. This class does not require the complete instructions and objectives needed for a Protocol.</rdfs:comment>
+    <skos:example xml:lang="en">A degradation-test schedule assigning pH measurements to day 2 and day 4 relative to a specified start date.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow#ScheduledActionSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Scheduled action specification</rdfs:label>
+    <skos:definition xml:lang="en">An action specification assigned to a schedule entry, prescribing an action for one intended occurrence.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000007"/>
+    <rdfs:isDefinedBy rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow"/>
+    <rdfs:comment xml:lang="en">This is an instruction, not the performed action. Each intended occurrence has its own instance; attempts and repeats that carry it out link to it with executes action specification. Membership is inferred for any target of has scheduled action. This class introduces no timing property and does not require that the instruction is ever executed.</rdfs:comment>
+    <skos:example xml:lang="en">The day-2 instruction to measure pH in wells A1–A6.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow#hasScheduledAction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has scheduled action</rdfs:label>
+    <skos:definition xml:lang="en">Relates a schedule entry to a scheduled action specification assigned to that entry.</skos:definition>
+    <rdfs:domain rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow#ScheduleEntry"/>
+    <rdfs:range rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow#ScheduledActionSpecification"/>
+    <rdfs:isDefinedBy rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow"/>
+    <rdfs:comment xml:lang="en">The target is an instruction, including an occurrence-specific instruction, rather than an actual performance. This relation does not itself assert information parthood or require any execution. It does not specialize RO has characteristic, whose range is a specifically dependent continuant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://purls.helmholtz-metadaten.de/prima/workflow#hasScheduleEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has schedule entry</rdfs:label>
+    <skos:definition xml:lang="en">Relates a schedule to an entry that belongs to it.</skos:definition>
+    <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+    <rdfs:domain rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow#Schedule"/>
+    <rdfs:range rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow#ScheduleEntry"/>
+    <rdfs:isDefinedBy rdf:resource="https://purls.helmholtz-metadaten.de/prima/workflow"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N08080b30e4464c1cb979c5e7214ba78f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Axiom"/>
+    <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/IAO_0000005"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+    <owl:annotatedTarget rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+    <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6d6993af1c1f46f3a5286b66ff592710">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Axiom"/>
+    <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <owl:annotatedProperty rdf:resource="http://www.w3.org/2002/07/owl#disjointWith"/>
+    <owl:annotatedTarget rdf:resource="http://purl.obolibrary.org/obo/BFO_0000003"/>
+    <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl"/>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/IAO_0000104">
+    <rdfs:subClassOf rdf:nodeID="N7bbdb2c764404f66bfb153f7e59a207a"/>
+    <rdfs:subClassOf rdf:nodeID="N2a78080922094dbb9109f5f48deb649d"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">plan specification</rdfs:label>
+    <obo:IAO_0000115 xml:lang="en">A directive information entity with action specifications and objective specifications as parts, and that may be concretized as a realizable entity that, if realized, is realized in a process in which the bearer tries to achieve the objectives by taking the actions specified.</obo:IAO_0000115>
+    <dcterms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/IAO_0000033">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">directive information entity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a78080922094dbb9109f5f48deb649d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+    <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/IAO_0000007"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7bbdb2c764404f66bfb153f7e59a207a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+    <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/IAO_0000005"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/COB_0000082">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">planned process</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000020">
+    <owl:disjointWith rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">specifically dependent continuant</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000003">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">occurrent</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/IAO_0000412">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>

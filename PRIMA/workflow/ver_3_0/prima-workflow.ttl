@@ -1,0 +1,185 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+obo:IAO_0000115 a owl:AnnotationProperty .
+
+obo:IAO_0000412 a owl:AnnotationProperty .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+skos:example a owl:AnnotationProperty .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow#executesActionSpecification> a owl:ObjectProperty ;
+    rdfs:label "executes action specification"@en ;
+    rdfs:comment "The process has started and may be ongoing, completed or interrupted. This relation asserts correspondence with the instruction, without implying completion, success or achievement of an objective. Separate retries may refer to the same instruction. It is not a subproperty of PRIMA executesProtocol, which has a completed-process domain and Protocol range. Domain and range do not require exactly one performance or exactly one instruction."@en ;
+    rdfs:domain obo:COB_0000082 ;
+    rdfs:isDefinedBy <https://purls.helmholtz-metadaten.de/prima/workflow> ;
+    rdfs:range obo:IAO_0000007 ;
+    skos:definition "Relates an actual planned process to an action specification that it attempts to carry out."@en ;
+    skos:example "A pH measurement performed on 16 October can refer to the day-2 instruction scheduled for 15 October. A second attempt has a separate process identity."@en .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow#hasScheduleEntry> a owl:ObjectProperty ;
+    rdfs:label "has schedule entry"@en ;
+    rdfs:domain <https://purls.helmholtz-metadaten.de/prima/workflow#Schedule> ;
+    rdfs:isDefinedBy <https://purls.helmholtz-metadaten.de/prima/workflow> ;
+    rdfs:range <https://purls.helmholtz-metadaten.de/prima/workflow#ScheduleEntry> ;
+    rdfs:subPropertyOf obo:BFO_0000051 ;
+    skos:definition "Relates a schedule to an entry that belongs to it."@en .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow#hasScheduledAction> a owl:ObjectProperty ;
+    rdfs:label "has scheduled action"@en ;
+    rdfs:comment "The target is an instruction, including an occurrence-specific instruction, rather than an actual performance. This relation does not itself assert information parthood or require any execution. It does not specialize RO has characteristic, whose range is a specifically dependent continuant."@en ;
+    rdfs:domain <https://purls.helmholtz-metadaten.de/prima/workflow#ScheduleEntry> ;
+    rdfs:isDefinedBy <https://purls.helmholtz-metadaten.de/prima/workflow> ;
+    rdfs:range <https://purls.helmholtz-metadaten.de/prima/workflow#ScheduledActionSpecification> ;
+    skos:definition "Relates a schedule entry to a scheduled action specification assigned to that entry."@en .
+
+obo:BFO_0000002 a owl:Class ;
+    rdfs:label "continuant"@en ;
+    owl:disjointWith obo:BFO_0000003 .
+
+obo:BFO_0000020 a owl:Class ;
+    rdfs:label "specifically dependent continuant"@en ;
+    owl:disjointWith obo:BFO_0000031 .
+
+obo:COB_0000082 a owl:Class ;
+    rdfs:label "planned process"@en .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow#Schedule> a owl:Class ;
+    rdfs:label "Schedule"@en ;
+    rdfs:comment "A schedule supplies intended timing and may contribute to a complete protocol. It is information about intended work; its dates do not establish actual execution times. This class does not require the complete instructions and objectives needed for a Protocol."@en ;
+    rdfs:isDefinedBy <https://purls.helmholtz-metadaten.de/prima/workflow> ;
+    rdfs:subClassOf obo:IAO_0000033 ;
+    skos:definition "A directive information entity that prescribes the intended timing and ordering of work."@en ;
+    skos:example "A degradation-test schedule assigning pH measurements to day 2 and day 4 relative to a specified start date."@en .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow#ScheduledActionSpecification> a owl:Class ;
+    rdfs:label "Scheduled action specification"@en ;
+    rdfs:comment "This is an instruction, not the performed action. Each intended occurrence has its own instance; attempts and repeats that carry it out link to it with executes action specification. Membership is inferred for any target of has scheduled action. This class introduces no timing property and does not require that the instruction is ever executed."@en ;
+    rdfs:isDefinedBy <https://purls.helmholtz-metadaten.de/prima/workflow> ;
+    rdfs:subClassOf obo:IAO_0000007 ;
+    skos:definition "An action specification assigned to a schedule entry, prescribing an action for one intended occurrence."@en ;
+    skos:example "The day-2 instruction to measure pH in wells A1–A6."@en .
+
+obo:BFO_0000003 a owl:Class ;
+    rdfs:label "occurrent"@en .
+
+obo:BFO_0000031 a owl:Class ;
+    rdfs:label "generically dependent continuant"@en .
+
+obo:IAO_0000005 a owl:Class ;
+    rdfs:label "objective specification"@en ;
+    obo:IAO_0000115 "A directive information entity that describes an intended process endpoint. When part of a plan specification the concretization is realized in a planned process in which the bearer tries to effect the world so that the process endpoint is achieved."@en ;
+    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000104 a owl:Class ;
+    rdfs:label "plan specification"@en ;
+    obo:IAO_0000115 "A directive information entity with action specifications and objective specifications as parts, and that may be concretized as a realizable entity that, if realized, is realized in a process in which the bearer tries to achieve the objectives by taking the actions specified."@en ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:subClassOf _:N423267ac5a804eac9a373ea0c6020227,
+        _:Nc993aa5939494419a884e20dd88c4127 .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow#ScheduleEntry> a owl:Class ;
+    rdfs:label "Schedule entry"@en ;
+    rdfs:comment "An entry may group several instructions. Schedule membership is stated with has schedule entry; dates and ordering are supplied by the consuming domain model. This module introduces no timestamp property or cardinality restriction."@en ;
+    rdfs:isDefinedBy <https://purls.helmholtz-metadaten.de/prima/workflow> ;
+    rdfs:subClassOf obo:IAO_0000033 ;
+    skos:definition "A directive information entity that groups action specifications with their intended timing within a schedule."@en ;
+    skos:example "The day-2 entry grouping instructions to measure pH and exchange medium for selected wells."@en .
+
+obo:IAO_0000007 a owl:Class ;
+    rdfs:label "action specification"@en ;
+    obo:IAO_0000115 "A directive information entity that describes an action the bearer will take."@en ;
+    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000033 a owl:Class ;
+    rdfs:label "directive information entity"@en .
+
+<https://purls.helmholtz-metadaten.de/prima/workflow> a owl:Ontology ;
+    dcterms:created "2026-11-02"^^xsd:date ;
+    dcterms:creator "Ahmad Zainul Ihsan" ;
+    dcterms:description "Development draft of the PRIMA workflow module. Schedules and instructions are information specifications; their actual performances are processes. The module adds three scheduling classes, a schedule-entry property and two correspondence properties to PRIMA core. Selected IAO specification axioms are included locally with source attribution. The namespace and version IRI are proposed and have not been published."@en ;
+    dcterms:license <http://creativecommons.org/licenses/by/3.0/> ;
+    dcterms:title "PRIMA Ontology - Workflow Module"@en ;
+    vann:preferredNamespacePrefix "prima-workflow" ;
+    vann:preferredNamespaceUri "https://purls.helmholtz-metadaten.de/prima/workflow#" ;
+    rdfs:seeAlso <https://github.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology> ;
+    owl:imports <https://purls.helmholtz-metadaten.de/prima/core> ;
+    owl:versionIRI <https://purls.helmholtz-metadaten.de/prima/workflow?version=3.0> ;
+    owl:versionInfo "3.0 development draft"@en .
+
+[] a owl:Axiom ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource obo:IAO_0000104 ;
+    owl:annotatedTarget _:Nc993aa5939494419a884e20dd88c4127 .
+
+[] a owl:Axiom ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    owl:annotatedProperty owl:disjointWith ;
+    owl:annotatedSource obo:BFO_0000002 ;
+    owl:annotatedTarget obo:BFO_0000003 .
+
+[] a owl:Axiom ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource obo:IAO_0000104 ;
+    owl:annotatedTarget _:N423267ac5a804eac9a373ea0c6020227 .
+
+[] a owl:Axiom ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    owl:annotatedProperty owl:disjointWith ;
+    owl:annotatedSource obo:BFO_0000020 ;
+    owl:annotatedTarget obo:BFO_0000031 .
+
+[] a owl:Axiom ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource obo:IAO_0000007 ;
+    owl:annotatedTarget obo:IAO_0000033 .
+
+[] a owl:Axiom ;
+    dcterms:license <http://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <http://purl.obolibrary.org/obo/iao/2026-03-30/iao.owl> ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource obo:IAO_0000005 ;
+    owl:annotatedTarget obo:IAO_0000033 .
+
+_:N423267ac5a804eac9a373ea0c6020227 a owl:Restriction ;
+    owl:onProperty obo:BFO_0000051 ;
+    owl:someValuesFrom obo:IAO_0000007 .
+
+_:Nc993aa5939494419a884e20dd88c4127 a owl:Restriction ;
+    owl:onProperty obo:BFO_0000051 ;
+    owl:someValuesFrom obo:IAO_0000005 .
+

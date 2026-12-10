@@ -14,7 +14,7 @@ Usage:
     (slower; requires Java and network access to resolve owl:imports):
         python regenerate_serializations.py core_v3 --vowl
 
-    Available modules: core, core_v3, dal, dal_v3, dataset, dataset_v3, experiment, experiment_v3, computational, computational_v3, complete, complete_v3
+    Available modules: core, core_v3, dal, dal_v3, dataset, dataset_v3, experiment, experiment_v3, computational, computational_v3, complete, complete_v3, workflow_v3
 """
 
 import os
@@ -115,17 +115,25 @@ MODULES = {
         "owl_file": "prima-complete.owl",
         "ttl_file": "prima-complete.ttl",
         "jsonld_file": "prima-complete.jsonld"
+    },
+    "workflow_v3": {
+        "path": "PRIMA/workflow/ver_3_0",
+        "owl_file": "prima-workflow.owl",
+        "ttl_file": "prima-workflow.ttl",
+        "jsonld_file": "prima-workflow.jsonld"
     }
 }
 
 
 V3_LOCAL_IMPORTS = {
+    "https://purls.helmholtz-metadaten.de/prima/core": "core_v3",
     "https://purls.helmholtz-metadaten.de/prima/core?version=3.0": "core_v3",
     "https://purls.helmholtz-metadaten.de/prima/dal?version=3.0": "dal_v3",
     "https://purls.helmholtz-metadaten.de/prima/dataset?version=3.0": "dataset_v3",
     "https://purls.helmholtz-metadaten.de/prima/experiment?version=3.0": "experiment_v3",
     "https://purls.helmholtz-metadaten.de/prima/computational?version=3.0": "computational_v3",
     "https://purls.helmholtz-metadaten.de/prima/complete?version=3.0": "complete_v3",
+    "https://purls.helmholtz-metadaten.de/prima/workflow?version=3.0": "workflow_v3",
 }
 
 
@@ -404,13 +412,14 @@ def main():
         success = regenerate_all(base_path)
         if with_vowl:
             for module_name in MODULES:
-                regenerate_vowl(module_name, base_path)
+                if not regenerate_vowl(module_name, base_path):
+                    success = False
     else:
         success = regenerate_module(target, base_path)
         if success:
             print(f"\n✓ Module '{target}' regenerated successfully!")
             if with_vowl:
-                regenerate_vowl(target, base_path)
+                success = regenerate_vowl(target, base_path)
 
     sys.exit(0 if success else 1)
 
